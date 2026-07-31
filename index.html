@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>未来穿搭 · Future Outfit</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <h1 class="logo">未来穿搭 <span>Future Outfit</span></h1>
+      <p class="tagline">看天气，懂穿搭，玩中学 — 让每天的出门更有型</p>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-target="weather">🌤️ 天气查询</button>
+    <button class="tab" data-target="advice">👗 穿搭建议</button>
+    <button class="tab" data-target="game">🎮 穿搭小游戏</button>
+  </nav>
+
+  <main class="container">
+    <!-- ============ 天气查询 ============ -->
+    <section id="weather" class="panel active">
+      <div class="search-row">
+        <input id="cityInput" type="text" placeholder="输入城市名，如：北京 / 上海 / 东京" />
+        <button id="searchBtn" class="btn primary">查询</button>
+        <button id="locBtn" class="btn ghost" title="使用我的位置">📍 定位</button>
+      </div>
+
+      <div id="weatherCard" class="weather-card hidden">
+        <div class="weather-top">
+          <div>
+            <div class="city-name" id="wCity">—</div>
+            <div class="weather-desc" id="wDesc">—</div>
+          </div>
+          <div class="weather-icon" id="wIcon">🌡️</div>
+        </div>
+        <div class="weather-temp">
+          <span id="wTemp">--</span><span class="unit">°C</span>
+          <div class="feels">体感 <span id="wFeels">--</span>°C</div>
+        </div>
+        <div class="weather-meta">
+          <div class="meta-item"><span class="meta-label">湿度</span><span id="wHumidity">--</span>%</div>
+          <div class="meta-item"><span class="meta-label">风速</span><span id="wWind">--</span> km/h</div>
+          <div class="meta-item"><span class="meta-label">降水</span><span id="wPrecip">--</span> mm</div>
+        </div>
+      </div>
+
+      <div id="weatherHint" class="hint">输入城市或点击定位，开始查询今日天气 ☁️</div>
+      <div id="weatherError" class="error hidden"></div>
+    </section>
+
+    <!-- ============ 穿搭建议 ============ -->
+    <section id="advice" class="panel">
+      <div class="inspiration">
+        <img src="outfit-inspiration.jpg" alt="穿搭灵感：驼色大衣搭配示范" />
+        <div class="inspiration-cap">
+          <span class="inspiration-tag">Lookbook</span>
+          <span class="inspiration-text">驼色大衣 + 米白直筒裤 + 切尔西短靴 · 适合 0–10°C 寒冷天</span>
+        </div>
+      </div>
+
+      <div class="search-row">
+        <input id="adviceCity" type="text" placeholder="输入城市名查询穿搭建议" />
+        <button id="adviceBtn" class="btn primary">智能搭配</button>
+        <button id="adviceLocBtn" class="btn ghost" title="使用我的位置">📍 定位</button>
+      </div>
+
+      <p class="section-sub" id="adviceSub">或先选择温度区间，快速获取通用建议：</p>
+      <div class="temp-chips" id="tempChips">
+        <button class="chip" data-temp="-5">≤ 0°C 严寒</button>
+        <button class="chip" data-temp="5">0–10°C 寒冷</button>
+        <button class="chip" data-temp="12">10–15°C 凉</button>
+        <button class="chip" data-temp="18">15–20°C 舒适</button>
+        <button class="chip" data-temp="23">20–25°C 温暖</button>
+        <button class="chip" data-temp="28">25–30°C 炎热</button>
+        <button class="chip" data-temp="35">≥ 30°C 酷暑</button>
+      </div>
+
+      <div id="adviceResult" class="advice-result hidden">
+        <div class="advice-header">
+          <div class="advice-cond" id="aCond">—</div>
+          <div class="advice-temp" id="aTemp">—</div>
+        </div>
+        <ul class="advice-list" id="adviceList"></ul>
+        <div class="advice-tip" id="adviceTip"></div>
+      </div>
+    </section>
+
+    <!-- ============ 穿搭小游戏 ============ -->
+    <section id="game" class="panel">
+      <div id="gameStart" class="game-start">
+        <h2>穿搭判断题 🧠</h2>
+        <p>根据天气常识判断做法对不对。共 <span id="qTotal">10</span> 题，看看你能拿几分！</p>
+        <button id="startGame" class="btn primary">开始挑战</button>
+      </div>
+
+      <div id="gamePlay" class="game-play hidden">
+        <div class="game-progress">
+          <span id="qIndex">1 / 5</span>
+          <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+          <span class="score-live">得分 <span id="liveScore">0</span></span>
+        </div>
+        <div class="game-question" id="gameQuestion">—</div>
+        <div class="game-options">
+          <button class="game-opt correct-opt" data-val="true">✓ 正确</button>
+          <button class="game-opt wrong-opt" data-val="false">✗ 错误</button>
+        </div>
+        <div id="gameFeedback" class="game-feedback hidden"></div>
+        <button id="nextBtn" class="btn primary hidden">下一题 →</button>
+      </div>
+
+      <div id="gameOver" class="game-over hidden">
+        <div class="result-emoji" id="resultEmoji">🎉</div>
+        <h2 id="resultTitle">挑战完成！</h2>
+        <div class="final-score">得分 <span id="finalScore">0</span> / <span id="finalTotal">10</span></div>
+        <p id="resultComment">—</p>
+        <button id="replayBtn" class="btn primary">再来一局</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>未来穿搭 · 数据来自 Open-Meteo 免费天气服务</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
